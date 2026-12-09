@@ -324,7 +324,7 @@
 	"Heterogeneous data": "Dados heterogêneos",
 	"Ensure the validity of a transaction once completed.": "Garantir a validade de uma transação após sua conclusão.",
 	"Ensure the accuracy and integrity of data.": "Garantir a precisão e a integridade dos dados.",
-	"Requires complex queries involving multiple conditions, joins, etc.": "Requer operações quem envolvem múltiplas condições, junções, etc.",
+	"Requires operations involving multiple conditions, joins, etc.": "Requer operações quem envolvem múltiplas condições, junções, etc.",
 	"System's ability to handle horizontal growth.": "Capacidade do sistema de lidar com o crescimento horizontal.",
 	"Storing and managing large amounts of data.": "Armazenamento e o gerenciamento de grandes volumes de dados.",
 	"Process data at high speeds.": "Processar dados em alta velocidade.",

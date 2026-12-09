@@ -403,7 +403,7 @@ const PolyglotPage: React.FC<PolyglotPageProps> = React.memo(
 			if (!graph) return;
 
 			setAllDatabases(dbs);
-			
+
 			const noRepeatedDbs = Array.from(
 				new Map(dbs.map((db) => [db.name, db])).values(),
 			);
@@ -796,40 +796,38 @@ const PolyglotPage: React.FC<PolyglotPageProps> = React.memo(
 					</section>
 				</section>
 				<>
-					{orderedButtons.map((b) => (
-						<>
-							<div
-								key={b.id}
-								ref={(node) => {
-									if (node) buttonRefs.current.set(b.id, node);
-									else buttonRefs.current.delete(b.id);
-								}}
-								style={{
-									position: "fixed",
-									left: 0,
-									top: 0,
-									width: BTN_MAX_SIZE,
-									height: BTN_MAX_SIZE,
-								}}
-							>
-								<AddButton
-									onOpenChange={(open) =>
-										setOpenButtonId((prev) =>
-											open ? b.id : prev === b.id ? null : prev,
-										)
-									}
-									isEdit={
-										handleGetCell(b.id).get("workload").length > 0 ||
-										handleGetCell(b.id).get("nfr").length > 0
-									}
-									selectedValue={handleGetCell(b.id)}
-									onSelect={(type, value) =>
-										openButtonId &&
-										handleElementUpdate(openButtonId, type, value)
-									}
-								/>
-							</div>
-						</>
+					{buttons.map((b) => (
+						<div
+							key={b.id}
+							ref={(node) => {
+								if (node) buttonRefs.current.set(b.id, node);
+								else buttonRefs.current.delete(b.id);
+							}}
+							style={{
+								position: "fixed",
+								left: 0,
+								top: 0,
+								width: BTN_MAX_SIZE,
+								height: BTN_MAX_SIZE,
+								zIndex: openButtonId === b.id ? 100 : 10,
+							}}
+						>
+							<AddButton
+								onOpenChange={(open) =>
+									setOpenButtonId((prev) =>
+										open ? b.id : prev === b.id ? null : prev,
+									)
+								}
+								isEdit={
+									(handleGetCell(b.id)?.get("workload")?.length ?? 0) > 0 ||
+									(handleGetCell(b.id)?.get("nfr")?.length ?? 0) > 0
+								}
+								selectedValue={handleGetCell(b.id)}
+								onSelect={(type, value) =>
+									handleElementUpdate(b.id, type, value)
+								}
+							/>
+						</div>
 					))}
 
 					{currentHoverElement && elementDatabase && (

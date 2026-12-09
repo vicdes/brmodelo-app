@@ -51,6 +51,8 @@ const AddButton: React.FC<AddButtonProps> = ({
 	const handleSuccess = (type: Type) => {
 		setSuccessType(type === "workload" ? Type.workload : Type.nfr);
 		setSuccessModalOpen(true);
+		setIsModalOpen(false);
+		setIsMenuOpen(false);
 	};
 
 	return (
